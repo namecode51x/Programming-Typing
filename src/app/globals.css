@@ -1,0 +1,410 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── codetype_: papel cuadriculado de arquitecto ─────────────────────── */
+
+:root {
+  --paper: #fafaf7;
+  --grid-minor: rgba(28, 25, 23, 0.05);
+  --grid-major: rgba(28, 25, 23, 0.09);
+}
+
+.dark {
+  --paper: #0b0b0c;
+  --grid-minor: rgba(255, 255, 255, 0.04);
+  --grid-major: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--paper);
+}
+
+/* rejilla en capa fija propia: mismo look que background-attachment:fixed
+   pero sin bloquear el scroll compositado (mucho más fluido, sobre todo móvil) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+}
+
+/* ── codetype_: área de escritura de alto rendimiento ─────────────────────
+   El estado de cada carácter vive en CLASES CSS (no en estilos inline por
+   pulsación). Los colores del tema llegan como CSS vars del contenedor
+   (TypingStage), así que cambiar de tema = 1 nodo, y el estado pendiente
+   usa color-mix en CSS (cero cálculo JS por carácter). ─────────── */
+
+.ct-stage {
+  contain: layout paint style;
+}
+
+.ct-row {
+  border-radius: 6px;
+}
+.ct-row.ct-active {
+  background: var(--c-cline, transparent);
+}
+
+.ct-no {
+  color: var(--c-lineno);
+}
+.ct-row.ct-active .ct-no {
+  color: var(--c-linenoact);
+}
+
+/* paleta de tokens: cada clase define la variable --tk del carácter */
+.tk-kw { --tk: var(--c-kw); }
+.tk-bi { --tk: var(--c-bi); }
+.tk-str { --tk: var(--c-str); }
+.tk-num { --tk: var(--c-num); }
+.tk-com { --tk: var(--c-com); }
+.tk-fn { --tk: var(--c-fn); }
+.tk-ty { --tk: var(--c-ty); }
+.tk-prop { --tk: var(--c-prop); }
+.tk-op { --tk: var(--c-op); }
+.tk-pn { --tk: var(--c-pn); }
+.tk-id { --tk: var(--c-text); }
+
+/* estados de carácter (pulsación = cambio de clase, nada más) */
+.ct-ch {
+  border-radius: 3px;
+  color: color-mix(in srgb, var(--tk, var(--c-text)) 40%, transparent);
+}
+.ct-ch.s-ok {
+  color: var(--tk);
+}
+.ct-ch.s-err {
+  color: var(--c-err);
+  background: var(--c-errbg);
+}
+.ct-ch.s-auto {
+  color: var(--c-dim);
+}
+/* par auto-cerrado DELANTE del cursor: "ya está escrito, no lo repitas" */
+.ct-ch.s-pair {
+  color: var(--c-pair);
+  background: color-mix(in srgb, var(--c-pair) 16%, transparent);
+  box-shadow: inset 0 -2px 0 0 color-mix(in srgb, var(--c-pair) 55%, transparent);
+}
+/* par auto-cerrado DETRÁS del cursor: color normal + subrayado sutil */
+.ct-ch.s-pairacc {
+  color: var(--tk);
+  box-shadow: inset 0 -2px 0 0 color-mix(in srgb, var(--c-pair) 45%, transparent);
+}
+
+/* caret absoluto: se mueve con transform (compositor), NUNCA reflowea texto */
+.ct-caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--c-caret);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 5;
+  transition: transform 0.05s ease-out;
+}
+.ct-caret.caret-err {
+  background: #ef4444;
+  transition: none;
+}
+
+/* barra de progreso: scaleX = solo compositor, sin layout */
+.ct-progress {
+  transition: transform 0.2s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-caret {
+    transition: none;
+  }
+  .ct-shake,
+  .pair-pulse,
+  .caret-blink,
+  .ct-progress {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ── codetype_: el tema de color es SOLO del código (resaltado de sintaxis)
+   definido en src/lib/themes.ts y aplicado inline en TypingStage;
+   la interfaz mantiene siempre el papel cuadriculado. ───────────── */
+
+/* pulso al colocar un par auto-cerrado ("…", (…), {…}): usa el color de par
+   del tema activo vía la variable --pair (TypingStage la define) */
+@keyframes pair-pulse {
+  0% {
+    background-color: color-mix(in srgb, var(--pair, #10b981) 38%, transparent);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--pair, #10b981) 26%, transparent),
+      inset 0 -2px 0 0 color-mix(in srgb, var(--pair, #10b981) 55%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.pair-pulse {
+  animation: pair-pulse 0.55s ease-out 1;
+}
+
+/* sacudida sutil del editor al pulsar una tecla equivocada */
+@keyframes ct-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-2px);
+  }
+  70% {
+    transform: translateX(2px);
+  }
+}
+.ct-shake {
+  animation: ct-shake 0.15s linear 1;
+}
+
+/* entrada suave del tooltip de explicación (hover/tap sobre sintaxis) */
+@keyframes ct-tip {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ct-tip {
+  animation: ct-tip 0.16s ease-out 1;
+}
+
+/* ── guía de teclado (KeyboardGuide) ──────────────────────────────── */
+/* tecla siguiente: esmeralda (accent de la app) */
+.kg-key.kg-next {
+  border-color: rgb(16 185 129);
+  background: rgb(236 253 245);
+  color: rgb(4 120 87);
+  box-shadow: 0 1.5px 0 rgb(16 185 129 / 0.5), 0 0 0 1px rgb(16 185 129);
+}
+.dark .kg-key.kg-next {
+  background: rgb(6 78 59 / 0.55);
+  color: rgb(110 231 183);
+}
+/* modificadores requeridos (Shift / AltGr): ámbar */
+.kg-key.kg-shift {
+  border-color: rgb(245 158 11);
+  background: rgb(255 251 235);
+  color: rgb(180 83 9);
+  box-shadow: 0 0 0 1px rgb(245 158 11 / 0.7);
+}
+.dark .kg-key.kg-shift {
+  background: rgb(120 53 15 / 0.4);
+  color: rgb(252 211 77);
+}
+/* pulso de error sobre la tecla esperada */
+@keyframes kg-err {
+  0% {
+    box-shadow: 0 0 0 1px rgb(239 68 68);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgb(239 68 68 / 0.25);
+  }
+}
+.kg-key.kg-err {
+  animation: kg-err 0.22s ease-out 1;
+}
+/* dedo activo en las manos (gana a fill-current de Tailwind) */
+.kg-finger.kg-finger-on {
+  fill: rgb(16 185 129);
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* scrollbar slim para listas largas (catálogo de lecciones, ajustes) */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 25, 23, 0.18) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.18);
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 25, 23, 0.3);
+}
+.dark .scroll-slim {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.dark .scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+.dark .scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+::selection {
+  background-color: rgba(5, 150, 105, 0.22);
+}
