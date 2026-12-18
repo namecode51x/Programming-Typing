@@ -66,4 +66,7 @@ worklog.md
 db/*.db
 db/*.db-journal
 public/*.zip
-!.env.example
+
+# deployment artifacts (sandbox site-deploy staging)
+.zcode-site*
+.zcode-site.json
