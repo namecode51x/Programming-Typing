@@ -4,6 +4,12 @@ Practica mecanografía con **código real**, no palabras al azar. Un "Monkeytype
 
 > Hecho con Next.js 16 · TypeScript · Tailwind CSS 4 · shadcn/ui · Prisma + SQLite
 
+## Demo en vivo
+
+**Puedes jugarlo ahora mismo, sin instalar nada:**
+
+**https://codetype-bac6.zai-ai.site**
+
 ## Características
 
 - **Cursos por nivel** — Python, Luau y JavaScript con lecciones graduales (básico → avanzado).
