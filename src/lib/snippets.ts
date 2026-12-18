@@ -247,7 +247,7 @@ console.log(\`Total: $\${total}\`);`,
     clearTimeout(temporizador);
     temporizador = setTimeout(() => fn(...args), delay);
   };
-}`,,
+}`,
     },
     {
       name: 'api.js',
@@ -256,7 +256,7 @@ console.log(\`Total: $\${total}\`);`,
   const res = await fetch(\`/api/users/\${id}\`);
   if (!res.ok) throw new Error("usuario no encontrado");
   return await res.json();
-}`,` + '`,
+}`,
     },
     {
       name: 'pila.js',
