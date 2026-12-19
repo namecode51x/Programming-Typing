@@ -2640,7 +2640,7 @@ class Interp {
     const known = ['Players', 'TweenService', 'ReplicatedStorage', 'ServerStorage', 'Lighting', 'RunService'];
     if (!known.includes(name)) {
       // servicio genérico
-n      return { t: 'native', kind: 'service', data: { name } };
+      return { t: 'native', kind: 'service', data: { name } };
     }
     const inst = this.rbxServices.get(name);
     if (inst) return { t: 'rbxinst', inst };
