@@ -2,13 +2,13 @@
 
 Practica mecanografía con **código real**, no palabras al azar. Un "Monkeytype para programadores": escribes Python, Luau o JavaScript en un editor con resaltado de sintaxis, autocorrección de pares (`(`, `[`, `{`, `"`, `'`) y un terminal que **ejecuta de verdad** lo que tecleas.
 
-> Hecho con Next.js 16 · TypeScript · Tailwind CSS 4 · shadcn/ui · Prisma + SQLite
+> Hecho con Next.js 16 · TypeScript · Tailwind CSS 4 · shadcn/ui · Desplegado en GitHub Pages
 
 ## Demo en vivo
 
-**Puedes jugarlo ahora mismo, sin instalar nada:**
+**Puedes jugarlo ahora mismo, sin instalar nada (GitHub Pages):**
 
-**https://codetype-bac6.zai-ai.site**
+**https://namecode51x.github.io/Programming-Typing/**
 
 ## Características
 
@@ -63,8 +63,13 @@ src/
 | --- | --- |
 | `bun run dev` | Servidor de desarrollo (puerto 3000) |
 | `bun run build` | Build de producción |
+| `bun run build:static` | Build de export estático (GitHub Pages) |
 | `bun run lint` | ESLint |
 | `bun run db:push` | Aplicar schema de Prisma a SQLite |
+
+## Despliegue
+
+El deploy a **GitHub Pages** es automático: cada push a `main` ejecuta `.github/workflows/deploy-pages.yml`, que hace el export estático (`bun run build:static` con `STATIC_EXPORT=1` y `NEXT_PUBLIC_BASE_PATH=/Programming-Typing`) y publica el resultado en `https://namecode51x.github.io/Programming-Typing/`.
 
 ---
 
