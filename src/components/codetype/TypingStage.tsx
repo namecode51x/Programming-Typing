@@ -81,11 +81,11 @@ const LineRow = memo(function LineRow({
     <div data-line={index} className="ct-row flex items-start">
       <span
         data-lineno
-        className="ct-no w-9 shrink-0 cursor-help select-none pr-3 text-right font-mono text-[10px] leading-7 tabular-nums"
+        className="ct-no w-9 shrink-0 select-none pr-3 text-right font-mono text-[10px] leading-7 tabular-nums"
       >
         {index + 1}
       </span>
-      <span className="ct-content cursor-help whitespace-pre-wrap font-mono text-[13.5px] leading-7 [overflow-wrap:anywhere] sm:text-[15px]">
+      <span className="ct-content whitespace-pre-wrap font-mono text-[13.5px] leading-7 [overflow-wrap:anywhere] sm:text-[15px]">
         {Array.from(line).map((ch, j) => {
           const i = start + j;
           const tk = `tk-${kinds[j]}`;
@@ -151,7 +151,7 @@ export function TypingStage({ doc, core, showCaret, lang, theme }: Props) {
     if (tip) setTip(null);
   }
 
-  // ── actualización imperativa (ruta caliente, sin React) ───────────────
+  // ── actualización imperativa (ruta caliente, sin React) ───────────────────
 
   /** re-estila los caracteres del rango [fromI, toI) según status/pos */
   const restyleRange = useCallback(
@@ -287,7 +287,7 @@ export function TypingStage({ doc, core, showCaret, lang, theme }: Props) {
     };
   }, [restyleRange, applyActiveLine, moveCaret, doc]);
 
-  // ── explicaciones hover/tap (delegación, igual que antes) ─────────────
+  // ── explicaciones hover/tap (delegación, igual que antes) ─────────────────
 
   const computeTip = useCallback(
     (target: EventTarget | null): TipInfo | null => {
@@ -386,7 +386,7 @@ export function TypingStage({ doc, core, showCaret, lang, theme }: Props) {
     return () => window.removeEventListener('resize', clear);
   }, []);
 
-  // ── render ────────────────────────────────────────────────────────────
+  // ── render ────────────────────────────────────────────────────────────────
 
   const fade = theme.fade;
   const fadeStyle = (dir: 'to top' | 'to bottom'): React.CSSProperties => ({
