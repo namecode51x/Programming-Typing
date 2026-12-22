@@ -31,7 +31,14 @@ export type StageCore = {
 };
 
 const CARET_H = 20;
-const CARET_TOP = 4; // centra 20px dentro del interlineado de 28px (leading-7)
+/**
+ * Centrado SOLO para líneas vacías (sin caja de glifos que medir). En líneas
+ * con caracteres el caret se ancla a la caja de glifos del span (offsetTop del
+ * inline YA incluye el semientrellinado), así que aquí NO se suma nada más:
+ * sumarlo desplazaba la barra hacia abajo hasta tocar la línea siguiente
+ * (bug reportado: "el punto para escribir aparece una línea abajo").
+ */
+const CARET_TOP_EMPTY = 4;
 
 function statusClass(st: number, accepted: boolean): string {
   switch (st) {
@@ -205,19 +212,29 @@ export function TypingStage({ doc, core, showCaret, lang, theme }: Props) {
       const kids = content.children;
       let x: number;
       let y: number;
+      let h = CARET_H;
       if (len > 0 && rel < len) {
         const el = kids[rel] as HTMLElement | undefined;
+        // el span inline del carácter es un fragmento de línea: su offsetTop
+        // apunta AL TOPE DE SU CAJA DE GLIFOS (ya trae el semientrellinado del
+        // line-box). Anclar ahí = caret sobre el texto en cualquier línea,
+        // incluso en segmentos envueltos (whitespace-pre-wrap).
         x = el ? el.offsetLeft : content.offsetLeft;
         y = el ? el.offsetTop : content.offsetTop;
+        if (el) h = el.offsetHeight || CARET_H;
       } else if (len > 0) {
         const el = kids[len - 1] as HTMLElement | undefined;
         x = el ? el.offsetLeft + el.offsetWidth : content.offsetLeft;
         y = el ? el.offsetTop : content.offsetTop;
+        if (el) h = el.offsetHeight || CARET_H;
       } else {
+        // línea vacía: content es el ítem flex (caja de bloque) → offsetTop es
+        // el borde superior de la fila; centra la barra en el interlineado
         x = content.offsetLeft;
-        y = content.offsetTop;
+        y = content.offsetTop + CARET_TOP_EMPTY;
       }
-      caret.style.transform = `translate(${x}px, ${y + CARET_TOP}px)`;
+      caret.style.height = `${h}px`;
+      caret.style.transform = `translate(${x}px, ${y}px)`;
     },
     [doc]
   );
