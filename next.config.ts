@@ -26,7 +26,9 @@ const nextConfig: NextConfig = {
   // El panel de preview sirve la app desde *.space-z.ai (iframe cross-origin).
   // Sin esto, Next.js avisa — y en futuras versiones bloquearía los assets
   // /_next/* → página visible pero SIN hidratar (no clickea ni teclea).
-  allowedDevOrigins: ["*.space-z.ai"],
+  // Nota: el wildcard *.space-z.ai solo cubre SUBDOMINIOS, no el apex, así
+  // que se lista también el dominio raíz.
+  allowedDevOrigins: ['*.space-z.ai', 'space-z.ai'],
   typescript: {
     ignoreBuildErrors: true,
   },
