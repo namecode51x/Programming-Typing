@@ -12,6 +12,17 @@ function langKey(lang: string): string {
   return `codetype:lessons:${lang}`;
 }
 
+/** Valida y sanea un registro (localStorage puede contener datos corruptos). */
+function sanitizeRecord(v: unknown): LessonProgress | null {
+  if (!v || typeof v !== 'object') return null;
+  const o = v as Record<string, unknown>;
+  return {
+    completed: o.completed === true,
+    bestWpm: Number.isFinite(o.bestWpm) && (o.bestWpm as number) >= 0 ? (o.bestWpm as number) : 0,
+    bestAcc: Number.isFinite(o.bestAcc) && (o.bestAcc as number) >= 0 ? (o.bestAcc as number) : 0,
+  };
+}
+
 export function loadLangProgress(
   lang: string
 ): Record<string, LessonProgress> {
@@ -21,7 +32,12 @@ export function loadLangProgress(
     if (!raw) return {};
     const obj: unknown = JSON.parse(raw);
     if (!obj || typeof obj !== 'object') return {};
-    return obj as Record<string, LessonProgress>;
+    const out: Record<string, LessonProgress> = {};
+    for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
+      const rec = sanitizeRecord(v);
+      if (rec) out[k] = rec;
+    }
+    return out;
   } catch {
     return {};
   }
